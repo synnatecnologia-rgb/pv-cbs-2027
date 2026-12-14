@@ -184,10 +184,18 @@
       gap: 11px;
       font-size: 15px;
     }
-    .list li { display: flex; gap: 10px; align-items: flex-start; }
+    .list li {
+      display: block;
+      position: relative;
+      padding-left: 34px;
+      line-height: 1.5;
+    }
     .list li::before {
       content: "✓";
-      flex: 0 0 24px;
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
       height: 24px;
       border-radius: 50%;
       background: #e7f8f1;
@@ -196,8 +204,126 @@
       place-items: center;
       font-weight: 900;
       font-size: 12px;
-      margin-top: 2px;
     }
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bonus-card {
+      background: #f4f8f9;
+      border: 1px solid #d9ebe5;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .bonus-card small {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+    .bonus-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .bonus-card span {
+      display: block;
+      font-size: 12px;
+      color: #4b5d70;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    .upgrade-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 24, 46, .74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .upgrade-backdrop.open { display: flex; }
+    .upgrade-modal {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      border: 2px solid #00a878;
+    }
+    .upgrade-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .upgrade-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .upgrade-modal h3 {
+      margin: 12px 0 8px;
+      font-size: 22px;
+      line-height: 1.22;
+      color: var(--navy);
+    }
+    .upgrade-price-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0 16px;
+    }
+    .upgrade-price-box .old {
+      font-size: 13px;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+    .upgrade-price-box .new {
+      font-size: 26px;
+      font-weight: 900;
+      color: #059669;
+      line-height: 1.15;
+    }
+    .btn-subtle {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+    }
+    .btn-subtle:hover { background: #f1f5f9; color: #334155; }
 
     .sim-box {
       background: var(--navy);
@@ -328,11 +454,23 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .split, .plans, .cards, .demo-grid, .demo-results {
+      body { padding-bottom: 84px; }
+      .hero-grid, .split, .plans, .cards, .demo-grid, .demo-results, .bonus-grid {
         grid-template-columns: 1fr;
       }
-      .hero { padding: 32px 0 40px; }
-      section { padding: 40px 0; }
+      .hero { padding: 28px 0 36px; }
+      section { padding: 36px 0; }
+      .plan { padding: 22px 18px; }
+      .plan.featured { margin-top: 14px; }
+      .btn {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+      .sim-box { padding: 20px 16px; border-radius: 20px; }
+      .sim-box h3 { font-size: 20px; }
       .sticky {
         display: flex;
         position: fixed;
@@ -419,10 +557,10 @@
     <div class="wrap">
       <div class="split">
         <div>
-          <div class="kicker">Ferramenta interativa exclusiva</div>
+          <div class="kicker">Ferramenta prática de aplicação imediata</div>
           <h2>Veja na prática quanto sobra em cada regime</h2>
           <p class="sub">
-            Teste uma prévia abaixo. No <strong>Kit Completo</strong>, você desbloqueia o Simulador Completo no Portal (com crédito nas compras, tabela de preço travado, leitura automática e exportação em PDF para o contador).
+            Aqui você não recebe apenas teoria para ler: é um conjunto de <strong>ferramentas práticas para aplicar direto na sua empresa</strong>. Teste a prévia abaixo e, no <strong>Kit Completo</strong>, desbloqueie o Simulador Completo no Portal (crédito nas compras, preço travado e PDF pronto para o contador).
           </p>
           <ul class="list">
             <li>Compara <strong>Simples no DAS</strong>, <strong>Simples Híbrido</strong> e <strong>MEI</strong> lado a lado</li>
@@ -481,15 +619,36 @@
         <img class="photo" src="assets/paginas-reais.png" alt="Páginas reais do Guia CBS 2027 na Prática" />
       </div>
       <div>
-        <div class="kicker">Material visual e direto</div>
+        <div class="kicker">Documentos e ferramentas para aplicar na empresa</div>
         <h2>Tudo o que você recebe no Kit Completo</h2>
         <ul class="list">
-          <li><strong>Guia Principal CBS 2027 na Prática (PDF):</strong> o que muda, alíquotas 2027 e impacto na margem.</li>
-          <li><strong>Checklist de Decisão:</strong> passo a passo para prazos de 20/12/2026 e janeiro/2027.</li>
-          <li><strong>Glossário + Perguntas para o Contador:</strong> chegue na reunião sabendo exatamente o que perguntar.</li>
-          <li><strong>Simulador Online + Planilha Excel (.xlsx):</strong> simule quantos cenários quiser.</li>
-          <li><strong>4 Bônus Exclusivos:</strong> Calendário 2027, Antes x Depois, Roteiro de Conversa com o Contador e Guia de Nota Fiscal.</li>
+          <li><strong>Guia Principal CBS 2027 na Prática (PDF):</strong> o que muda, alíquotas 2027 e impacto real na margem.</li>
+          <li><strong>Checklist de Decisão Prático:</strong> passo a passo aplicável para os prazos de 20/12/2026 e janeiro/2027.</li>
+          <li><strong>Glossário + Perguntas para o Contador:</strong> leve a pauta pronta para a reunião e decida com segurança.</li>
+          <li><strong>Simulador Online + Planilha Excel (.xlsx):</strong> aplique os números do seu negócio e simule quantos cenários quiser.</li>
         </ul>
+        <div class="bonus-grid">
+          <div class="bonus-card">
+            <small>Bônus 1</small>
+            <strong>Calendário Oficial 2027</strong>
+            <span>Datas críticas e marcos obrigatórios para não perder nenhum prazo.</span>
+          </div>
+          <div class="bonus-card">
+            <small>Bônus 2</small>
+            <strong>Comparativo Antes x Depois</strong>
+            <span>Veja o que muda na rotina real da empresa e na formação de preço.</span>
+          </div>
+          <div class="bonus-card">
+            <small>Bônus 3</small>
+            <strong>Roteiro com o Contador</strong>
+            <span>Mensagens e perguntas prontas para alinhar regime e documentos.</span>
+          </div>
+          <div class="bonus-card">
+            <small>Bônus 4</small>
+            <strong>Guia de Nota Fiscal</strong>
+            <span>Conferência prática de NFS-e e documentos fiscais para 2027.</span>
+          </div>
+        </div>
         <img class="photo" style="margin-top: 18px;" src="assets/bonus.png" alt="4 Bônus exclusivos do Kit Completo" />
       </div>
     </div>
@@ -595,6 +754,28 @@
     </div>
   </footer>
 
+  <!-- POP-UP UPGRADE ESSENCIAL -> COMPLETO R$ 31,90 -->
+  <div id="upgrade-modal" class="upgrade-backdrop" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+    <div class="upgrade-modal">
+      <button type="button" id="upgrade-close" class="upgrade-close" aria-label="Fechar">×</button>
+      <span class="upgrade-badge">⚡ Condição especial liberada</span>
+      <h3 id="upgrade-title">Leve o Kit Completo + Simulador Online por apenas R$ 31,90</h3>
+      <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.5;">
+        Por apenas <strong>R$ 4,00 a mais</strong> que a Edição Essencial, você desbloqueia todas as ferramentas práticas para aplicar na sua empresa: <strong>Simulador Online, Planilha Editável (.xlsx), Glossário e os 4 Bônus</strong>.
+      </p>
+      <div class="upgrade-price-box">
+        <div class="old">De R$ 37,90 por apenas</div>
+        <div class="new">R$ 31,90 <span style="font-size: 13px; font-weight: 600; color: #047857;">(pagamento único)</span></div>
+      </div>
+      <a id="cta-upgrade-3190" class="btn btn-main" style="width: 100%;" href="https://pay.pedyu.com/cbs-completo-3190">
+        Comprar Kit Completo por R$ 31,90 →
+      </a>
+      <a id="cta-continue-2790" class="btn-subtle" href="https://pay.pedyu.com/cbs-essencial">
+        Continuar com a Edição Essencial por R$ 27,90
+      </a>
+    </div>
+  </div>
+
   <!-- BARRA FIXA MOBILE -->
   <div class="sticky">
     <div>
@@ -633,6 +814,36 @@
 
       [priceEl, costEl, dasEl].forEach((el) => el.addEventListener("input", updateDemo));
       updateDemo();
+
+      const btnEssencial = document.getElementById("cta-essencial");
+      const upgradeModal = document.getElementById("upgrade-modal");
+      const upgradeClose = document.getElementById("upgrade-close");
+      const ctaContinue2790 = document.getElementById("cta-continue-2790");
+      const ctaUpgrade3190 = document.getElementById("cta-upgrade-3190");
+
+      if (btnEssencial && upgradeModal) {
+        btnEssencial.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          const qs = window.location.search || "";
+          if (qs) {
+            if (ctaContinue2790 && !ctaContinue2790.href.includes("?")) {
+              ctaContinue2790.href = "https://pay.pedyu.com/cbs-essencial" + qs;
+            }
+            if (ctaUpgrade3190 && !ctaUpgrade3190.href.includes("?")) {
+              ctaUpgrade3190.href = "https://pay.pedyu.com/cbs-completo-3190" + qs;
+            }
+          }
+          upgradeModal.classList.add("open");
+        });
+      }
+      if (upgradeClose && upgradeModal) {
+        upgradeClose.addEventListener("click", function () {
+          upgradeModal.classList.remove("open");
+        });
+        upgradeModal.addEventListener("click", function (ev) {
+          if (ev.target === upgradeModal) upgradeModal.classList.remove("open");
+        });
+      }
     })();
   </script>
 
